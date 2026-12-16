@@ -1,0 +1,88 @@
+{
+  "manifest_version": 3,
+  "name": "Mahdi Ramazanian – AI Chat Exporter Pro",
+  "short_name": "M. Ramazanian",
+  "version": "2.0.0",
+  "description": "Developed by Mahdi Ramazanian (Telegram @MAHDIRAMAZANIAN). خروجی حرفه‌ای Word (.docx)، Markdown، PDF/HTML، LaTeX و Excel از ChatGPT، Gemini و Claude با پشتیبانی کامل فارسی RTL و معادلات بومی Word.",
+  "author": "Mahdi Ramazanian",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mahdi Ramazanian – AI Chat Exporter Pro",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "export-last-word": {
+      "suggested_key": {
+        "default": "Alt+W"
+      },
+      "description": "خروجی Word از آخرین پاسخ هوش مصنوعی"
+    },
+    "export-last-md": {
+      "suggested_key": {
+        "default": "Alt+M"
+      },
+      "description": "خروجی Markdown از آخرین پاسخ هوش مصنوعی"
+    },
+    "export-full-chat": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "خروجی Word از کل گفتگو"
+    },
+    "copy-last-rich": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "کپی فرمت‌شده آخرین پاسخ برای Word"
+    }
+  },
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "js/config.js",
+        "js/zip.js",
+        "js/latex2omml.js",
+        "js/extract.js",
+        "js/snapshot.js",
+        "js/images.js",
+        "js/tomd.js",
+        "js/totex.js",
+        "js/tohtml.js",
+        "js/toxlsx.js",
+        "js/todocx.js",
+        "js/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "homepage_url": "https://t.me/MAHDIRAMAZANIAN"
+}
